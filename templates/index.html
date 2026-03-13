@@ -37,22 +37,33 @@
   <main class="container main-grid">
     <section class="panel search-panel">
       <h2>Ishlarni qidirish</h2>
-      <div class="filters">
-        <input type="text" id="searchInput" placeholder="Kasb, kompaniya yoki kalit soʻz" />
-        <input type="text" id="locationInput" placeholder="Shahar yoki manzil" />
-        <select id="jobTypeInput">
+      <form
+        class="filters"
+        hx-get="/jobs"
+        hx-target="#jobsContainer"
+        hx-swap="innerHTML"
+        hx-trigger="submit, keyup changed delay:350ms from:#searchInput, keyup changed delay:350ms from:#locationInput, change from:#jobTypeInput"
+      >
+        <input type="text" id="searchInput" name="q" placeholder="Kasb, kompaniya yoki kalit soʻz" />
+        <input type="text" id="locationInput" name="location" placeholder="Shahar yoki manzil" />
+        <select id="jobTypeInput" name="job_type">
           <option value="">Barcha turlar</option>
           <option value="Full-time">Full-time</option>
           <option value="Part-time">Part-time</option>
           <option value="Remote">Remote</option>
           <option value="Hybrid">Hybrid</option>
         </select>
-        <button id="searchBtn">Qidirish</button>
-      </div>
+        <button id="searchBtn" type="submit">Qidirish</button>
+      </form>
     </section>
     <section class="panel form-panel">
       <h2>Yangi ish eʼloni joylash</h2>
-      <form id="jobForm">
+      <form
+        id="jobForm"
+        hx-post="/jobs"
+        hx-target="#formMessage"
+        hx-swap="outerHTML"
+      >
         <div class="grid-2">
           <input type="text" name="title" placeholder="Lavozim nomi" required />
           <input type="text" name="company_name" placeholder="Kompaniya nomi" required />
@@ -79,9 +90,26 @@
     <section class="panel jobs-panel full-width">
       <div class="panel-header">
         <h2>Soʻnggi ish eʼlonlari</h2>
-        <button id="refreshBtn" class="secondary-btn">Yangilash</button>
+        <button
+          id="refreshBtn"
+          class="secondary-btn"
+          type="button"
+          hx-get="/jobs"
+          hx-target="#jobsContainer"
+          hx-swap="innerHTML"
+          hx-include="#searchInput,#locationInput,#jobTypeInput"
+        >
+          Yangilash
+        </button>
       </div>
-      <div id="jobsContainer" class="jobs-list"></div>
+      <div
+        id="jobsContainer"
+        class="jobs-list"
+        hx-get="/jobs"
+        hx-trigger="load, jobsChanged from:body"
+        hx-swap="innerHTML"
+        hx-include="#searchInput,#locationInput,#jobTypeInput"
+      ></div>
     </section>
   </main>
 
@@ -92,6 +120,6 @@
     </div>
   </footer>
 
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
 </body>
 </html>

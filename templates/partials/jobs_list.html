@@ -1,0 +1,57 @@
+<strong id="jobCount" hx-swap-oob="true">{{ jobs|length }}</strong>
+{% if form_message %}
+<p id="formMessage" class="message {{ form_message_type }}" hx-swap-oob="outerHTML">
+  {{ form_message }}
+</p>
+{% endif %}
+
+{% if jobs %}
+  {% for job in jobs %}
+  <article class="job-card">
+    <div class="job-card-top">
+      <div>
+        <h3>{{ job.title }}</h3>
+        <div class="company">{{ job.company_name }}</div>
+        <div class="tags">
+          <span class="tag">{{ job.location }}</span>
+          <span class="tag">{{ job.job_type }}</span>
+          {% if job.salary %}
+          <span class="tag">Maosh: {{ job.salary }}</span>
+          {% endif %}
+          {% if job.experience %}
+          <span class="tag">Tajriba: {{ job.experience }}</span>
+          {% endif %}
+        </div>
+      </div>
+      <button
+        class="delete-btn"
+        type="button"
+        hx-delete="/jobs/{{ job.id }}"
+        hx-target="#jobsContainer"
+        hx-swap="innerHTML"
+        hx-include="#searchInput,#locationInput,#jobTypeInput"
+        hx-confirm="Rostdan ham bu eʼlonni o‘chirmoqchimisiz?"
+        hx-prompt="Admin kalitni kiriting"
+      >
+        Oʻchirish
+      </button>
+    </div>
+    <p>{{ job.description }}</p>
+    {% if job.requirements %}
+    <p><strong>Talablar:</strong> {{ job.requirements }}</p>
+    {% endif %}
+    {% if job.phone or job.telegram %}
+    <div class="contact-box">
+      {% if job.phone %}
+      <div><strong>Telefon:</strong> {{ job.phone }}</div>
+      {% endif %}
+      {% if job.telegram %}
+      <div><strong>Telegram:</strong> {{ job.telegram }}</div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+{% else %}
+<p class="empty">Hozircha mos eʼlon topilmadi.</p>
+{% endif %}
