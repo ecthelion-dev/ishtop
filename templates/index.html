@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IshTop — Ish e'lonlari sayti</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">Ish topish platformasi</span>
+        <h1>Ish qidirish va ishchi topish uchun qulay sayt</h1>
+        <p>
+          Kompaniyalar eʼlon joylaydi, foydalanuvchilar esa qidiruv, filter va bogʻlanish maʼlumotlari orqali ish topadi.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="stat">
+          <strong id="jobCount">0</strong>
+          <span>Faol eʼlon</span>
+        </div>
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>Onlayn platforma</span>
+        </div>
+        <div class="stat">
+          <strong>UZ</strong>
+          <span>Oʻzbekcha interfeys</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="panel search-panel">
+      <h2>Ishlarni qidirish</h2>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Kasb, kompaniya yoki kalit soʻz" />
+        <input type="text" id="locationInput" placeholder="Shahar yoki manzil" />
+        <select id="jobTypeInput">
+          <option value="">Barcha turlar</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+        <button id="searchBtn">Qidirish</button>
+      </div>
+    </section>
+    <section class="panel form-panel">
+      <h2>Yangi ish eʼloni joylash</h2>
+      <form id="jobForm">
+        <div class="grid-2">
+          <input type="text" name="title" placeholder="Lavozim nomi" required />
+          <input type="text" name="company_name" placeholder="Kompaniya nomi" required />
+          <input type="text" name="location" placeholder="Joylashuv" required />
+          <input type="text" name="salary" placeholder="Maosh" />
+          <select name="job_type" required>
+            <option value="">Ish turi</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+          <input type="text" name="experience" placeholder="Tajriba" />
+          <input type="tel" name="phone" placeholder="Telefon (masalan: +998...)" />
+          <input type="text" name="telegram" placeholder="Telegram username" />
+        </div>
+        <textarea name="description" placeholder="Ish haqida batafsil" rows="5" required></textarea>
+        <textarea name="requirements" placeholder="Talablar" rows="4"></textarea>
+        <button type="submit">Eʼlon joylash</button>
+        <p id="formMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section class="panel jobs-panel full-width">
+      <div class="panel-header">
+        <h2>Soʻnggi ish eʼlonlari</h2>
+        <button id="refreshBtn" class="secondary-btn">Yangilash</button>
+      </div>
+      <div id="jobsContainer" class="jobs-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 IshTop. Flask va Modern Web texnologiyalari.</p>
+      <p class="small">Admin o'chirish test kaliti: 12345</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
